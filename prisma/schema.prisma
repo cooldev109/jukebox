@@ -1,0 +1,367 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+// ==========================================
+// Users & Auth
+// ==========================================
+
+model User {
+  id           String   @id @default(uuid())
+  email        String   @unique
+  phone        String?  @unique
+  passwordHash String
+  name         String
+  role         UserRole
+  avatarUrl    String?
+  isActive     Boolean  @default(true)
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+
+  wallet          Wallet?
+  venue           Venue?        @relation("VenueOwner")
+  employeeOf      Venue?        @relation("VenueEmployees", fields: [employeeVenueId], references: [id])
+  employeeVenueId String?
+  affiliate       Affiliate?
+  transactions    Transaction[]
+  queueItems      QueueItem[]
+
+  @@index([role])
+  @@index([email])
+}
+
+enum UserRole {
+  ADMIN
+  EMPLOYEE
+  BAR_OWNER
+  CUSTOMER
+  AFFILIATE
+}
+
+// ==========================================
+// Venues & Machines
+// ==========================================
+
+model Venue {
+  id        String   @id @default(uuid())
+  name      String
+  address   String?
+  city      String?
+  state     String?
+  country   String   @default("BR")
+  phone     String?
+  isActive  Boolean  @default(true)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  ownerId          String            @unique
+  owner            User              @relation("VenueOwner", fields: [ownerId], references: [id])
+  employees        User[]            @relation("VenueEmployees")
+  machines         Machine[]
+  songPricing      SongPricing?
+  affiliates       Affiliate[]
+  commissionConfig CommissionConfig?
+
+  @@index([city, state, country])
+}
+
+model Machine {
+  id            String        @id @default(uuid())
+  name          String
+  deviceType    DeviceType    @default(ANDROID_TV)
+  status        MachineStatus @default(OFFLINE)
+  lastHeartbeat DateTime?
+  ipAddress     String?
+  appVersion    String?
+  apiKey        String?       @unique
+  isActive      Boolean       @default(true)
+  createdAt     DateTime      @default(now())
+  updatedAt     DateTime      @updatedAt
+
+  venueId       String
+  venue         Venue          @relation(fields: [venueId], references: [id])
+  queueItems    QueueItem[]
+  machineAlerts MachineAlert[]
+
+  @@index([venueId])
+  @@index([status])
+}
+
+enum DeviceType {
+  ANDROID_TV
+  RASPBERRY_PI
+  CHROMECAST
+}
+
+enum MachineStatus {
+  ONLINE
+  OFFLINE
+  ERROR
+  MAINTENANCE
+}
+
+model MachineAlert {
+  id         String    @id @default(uuid())
+  type       AlertType
+  message    String
+  isResolved Boolean   @default(false)
+  resolvedAt DateTime?
+  createdAt  DateTime  @default(now())
+
+  machineId String
+  machine   Machine @relation(fields: [machineId], references: [id])
+
+  @@index([machineId, isResolved])
+}
+
+enum AlertType {
+  OFFLINE
+  AUDIO_FAILURE
+  PAYMENT_ERROR
+  STORAGE_LOW
+  APP_CRASH
+}
+
+// ==========================================
+// Music Catalog
+// ==========================================
+
+model Song {
+  id       String  @id @default(uuid())
+  title    String
+  duration Int
+  fileUrl  String
+  videoUrl String?
+  coverUrl String?
+  fileSize Int
+  isActive Boolean @default(true)
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  artistId String
+  artist   Artist @relation(fields: [artistId], references: [id])
+  albumId  String?
+  album    Album? @relation(fields: [albumId], references: [id])
+
+  genres     SongGenre[]
+  queueItems QueueItem[]
+
+  @@index([title])
+  @@index([artistId])
+}
+
+model Artist {
+  id       String  @id @default(uuid())
+  name     String
+  imageUrl String?
+
+  createdAt DateTime @default(now())
+
+  songs  Song[]
+  albums Album[]
+
+  @@index([name])
+}
+
+model Album {
+  id       String  @id @default(uuid())
+  title    String
+  coverUrl String?
+  year     Int?
+
+  createdAt DateTime @default(now())
+
+  artistId String
+  artist   Artist @relation(fields: [artistId], references: [id])
+  songs    Song[]
+
+  @@index([artistId])
+}
+
+model Genre {
+  id    String      @id @default(uuid())
+  name  String      @unique
+  songs SongGenre[]
+}
+
+model SongGenre {
+  songId  String
+  genreId String
+  song    Song  @relation(fields: [songId], references: [id])
+  genre   Genre @relation(fields: [genreId], references: [id])
+
+  @@id([songId, genreId])
+}
+
+// ==========================================
+// Pricing & Commissions
+// ==========================================
+
+model SongPricing {
+  id             String   @id @default(uuid())
+  basePrice      Int      @default(200)
+  skipQueuePrice Int      @default(500)
+  createdAt      DateTime @default(now())
+  updatedAt      DateTime @updatedAt
+
+  venueId String @unique
+  venue   Venue  @relation(fields: [venueId], references: [id])
+}
+
+model CommissionConfig {
+  id                  String   @id @default(uuid())
+  affiliateRate       Float    @default(0.20)
+  barOwnerRate        Float    @default(0.50)
+  platformRate        Float    @default(0.30)
+  referralBonusRate   Float    @default(0.10)
+  referralBonusMonths Int      @default(3)
+  createdAt           DateTime @default(now())
+  updatedAt           DateTime @updatedAt
+
+  venueId String @unique
+  venue   Venue  @relation(fields: [venueId], references: [id])
+}
+
+// ==========================================
+// Wallet & Transactions
+// ==========================================
+
+model Wallet {
+  id        String   @id @default(uuid())
+  balance   Int      @default(0)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  userId       String        @unique
+  user         User          @relation(fields: [userId], references: [id])
+  transactions Transaction[]
+}
+
+model Transaction {
+  id            String            @id @default(uuid())
+  type          TransactionType
+  amount        Int
+  status        TransactionStatus @default(PENDING)
+  paymentMethod PaymentMethod?
+  externalId    String?
+  description   String?
+  metadata      Json?
+  createdAt     DateTime          @default(now())
+  updatedAt     DateTime          @updatedAt
+
+  userId           String
+  user             User              @relation(fields: [userId], references: [id])
+  walletId         String?
+  wallet           Wallet?           @relation(fields: [walletId], references: [id])
+  affiliateEarning AffiliateEarning?
+
+  @@index([userId, createdAt])
+  @@index([status])
+  @@index([externalId])
+}
+
+enum TransactionType {
+  CREDIT_PURCHASE
+  SONG_PAYMENT
+  SKIP_QUEUE
+  REFUND
+  COMMISSION_PAYOUT
+}
+
+enum TransactionStatus {
+  PENDING
+  COMPLETED
+  FAILED
+  REFUNDED
+}
+
+enum PaymentMethod {
+  PIX
+  CREDIT_CARD
+  DEBIT_CARD
+  WALLET
+}
+
+// ==========================================
+// Queue
+// ==========================================
+
+model QueueItem {
+  id          String      @id @default(uuid())
+  position    Int
+  status      QueueStatus @default(WAITING)
+  isSkipQueue Boolean     @default(false)
+  playedAt    DateTime?
+  createdAt   DateTime    @default(now())
+
+  songId    String
+  song      Song    @relation(fields: [songId], references: [id])
+  machineId String
+  machine   Machine @relation(fields: [machineId], references: [id])
+  userId    String
+  user      User    @relation(fields: [userId], references: [id])
+
+  @@index([machineId, status, position])
+  @@index([userId])
+}
+
+enum QueueStatus {
+  WAITING
+  PLAYING
+  PLAYED
+  SKIPPED
+  CANCELLED
+}
+
+// ==========================================
+// Affiliates
+// ==========================================
+
+model Affiliate {
+  id             String   @id @default(uuid())
+  qrCode         String   @unique
+  commissionRate Float    @default(0.20)
+  isActive       Boolean  @default(true)
+  createdAt      DateTime @default(now())
+  updatedAt      DateTime @updatedAt
+
+  userId   String             @unique
+  user     User               @relation(fields: [userId], references: [id])
+  venueId  String
+  venue    Venue              @relation(fields: [venueId], references: [id])
+  earnings AffiliateEarning[]
+
+  @@index([venueId])
+  @@index([qrCode])
+}
+
+model AffiliateEarning {
+  id        String   @id @default(uuid())
+  amount    Int
+  createdAt DateTime @default(now())
+
+  affiliateId   String
+  affiliate     Affiliate   @relation(fields: [affiliateId], references: [id])
+  transactionId String      @unique
+  transaction   Transaction @relation(fields: [transactionId], references: [id])
+
+  @@index([affiliateId, createdAt])
+}
+
+// ==========================================
+// Platform Settings
+// ==========================================
+
+model PlatformSetting {
+  id    String @id @default(uuid())
+  key   String @unique
+  value String
+
+  @@index([key])
+}

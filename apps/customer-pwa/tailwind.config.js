@@ -1,0 +1,153 @@
+/** @type {import('tailwindcss').Config} */
+export default {
+  content: ['./index.html', './src/**/*.{js,ts,jsx,tsx}'],
+  theme: {
+    extend: {
+      fontFamily: {
+        sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+      },
+      colors: {
+        primary: {
+          DEFAULT: '#7c3aed',
+          dark: '#6d28d9',
+          light: '#a78bfa',
+          50: '#f5f3ff',
+          100: '#ede9fe',
+          500: '#8b5cf6',
+          600: '#7c3aed',
+          700: '#6d28d9',
+          800: '#5b21b6',
+          900: '#4c1d95',
+        },
+        surface: {
+          DEFAULT: '#06060e',
+          light: '#10101f',
+          lighter: '#1a1a30',
+          border: '#2a2a4a',
+        },
+        accent: {
+          green: '#10b981',
+          red: '#ef4444',
+          yellow: '#f59e0b',
+          blue: '#3b82f6',
+          pink: '#ec4899',
+          cyan: '#06b6d4',
+          neonCyan: '#22d3ee',
+          magenta: '#d946ef',
+          hotPink: '#f472b6',
+        },
+      },
+      backgroundImage: {
+        'gradient-radial': 'radial-gradient(var(--tw-gradient-stops))',
+        'gradient-conic': 'conic-gradient(from 180deg at 50% 50%, var(--tw-gradient-stops))',
+        'hero-gradient': 'linear-gradient(135deg, #7c3aed 0%, #3b82f6 50%, #ec4899 100%)',
+        'card-gradient': 'linear-gradient(135deg, rgba(124,58,237,0.12) 0%, rgba(59,130,246,0.06) 50%, rgba(236,72,153,0.04) 100%)',
+        'mesh-gradient': 'radial-gradient(at 40% 20%, rgba(124,58,237,0.15) 0px, transparent 50%), radial-gradient(at 80% 0%, rgba(59,130,246,0.1) 0px, transparent 50%), radial-gradient(at 0% 50%, rgba(236,72,153,0.08) 0px, transparent 50%)',
+        'shine': 'linear-gradient(105deg, transparent 40%, rgba(255,255,255,0.03) 45%, rgba(255,255,255,0.07) 50%, rgba(255,255,255,0.03) 55%, transparent 60%)',
+      },
+      boxShadow: {
+        'glow-xs': '0 0 10px -3px rgba(124, 58, 237, 0.2)',
+        'glow-sm': '0 0 20px -3px rgba(124, 58, 237, 0.3)',
+        'glow-md': '0 0 30px -5px rgba(124, 58, 237, 0.4)',
+        'glow-lg': '0 0 60px -12px rgba(124, 58, 237, 0.5)',
+        'glow-xl': '0 0 80px -15px rgba(124, 58, 237, 0.6)',
+        'glow-pink': '0 0 30px -5px rgba(236, 72, 153, 0.3)',
+        'glow-blue': '0 0 30px -5px rgba(59, 130, 246, 0.3)',
+        'glass': '0 8px 32px 0 rgba(0, 0, 0, 0.4)',
+        'glass-lg': 'inset 0 1px 0 0 rgba(255,255,255,0.05), 0 12px 40px 0 rgba(0,0,0,0.5)',
+        'inner-glow': 'inset 0 0 30px rgba(124, 58, 237, 0.1)',
+        'glow-cyan': '0 0 30px -5px rgba(34, 211, 238, 0.3)',
+        'glow-magenta': '0 0 30px -5px rgba(217, 70, 239, 0.3)',
+        'glow-vivid': '0 0 40px -5px rgba(124, 58, 237, 0.4), 0 0 60px -10px rgba(236, 72, 153, 0.2)',
+      },
+      borderRadius: {
+        '4xl': '2rem',
+      },
+      animation: {
+        'pulse-slow': 'pulse 3s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+        'shimmer': 'shimmer 2s linear infinite',
+        'float': 'float 6s ease-in-out infinite',
+        'float-delayed': 'float 6s ease-in-out 2s infinite',
+        'float-slow': 'float 8s ease-in-out infinite',
+        'spin-slow': 'spin 8s linear infinite',
+        'glow-pulse': 'glow-pulse 3s ease-in-out infinite',
+        'gradient-shift': 'gradient-shift 8s ease infinite',
+        'slide-up': 'slide-up 0.5s ease-out',
+        'slide-in-right': 'slide-in-right 0.3s ease-out',
+        'scale-in': 'scale-in 0.3s ease-out',
+        'border-glow': 'border-glow 3s ease-in-out infinite',
+        'bounce-subtle': 'bounce-subtle 2s ease-in-out infinite',
+        'equalizer-1': 'equalizer 0.8s ease-in-out infinite',
+        'equalizer-2': 'equalizer 0.8s ease-in-out 0.15s infinite',
+        'equalizer-3': 'equalizer 0.8s ease-in-out 0.3s infinite',
+        'vinyl-spin': 'spin 3s linear infinite',
+        'gradient-rotate': 'gradient-rotate 6s linear infinite',
+        'pulse-vivid': 'pulse-vivid 3s ease-in-out infinite',
+        'particle-float': 'particle-float 10s ease-in-out infinite',
+      },
+      keyframes: {
+        shimmer: {
+          '0%': { backgroundPosition: '-200% 0' },
+          '100%': { backgroundPosition: '200% 0' },
+        },
+        float: {
+          '0%, 100%': { transform: 'translateY(0) rotate(0deg)' },
+          '33%': { transform: 'translateY(-8px) rotate(1deg)' },
+          '66%': { transform: 'translateY(4px) rotate(-1deg)' },
+        },
+        'glow-pulse': {
+          '0%, 100%': { boxShadow: '0 0 20px -5px rgba(124, 58, 237, 0.3)' },
+          '50%': { boxShadow: '0 0 40px -5px rgba(124, 58, 237, 0.6)' },
+        },
+        'gradient-shift': {
+          '0%, 100%': { backgroundPosition: '0% 50%' },
+          '50%': { backgroundPosition: '100% 50%' },
+        },
+        'slide-up': {
+          '0%': { transform: 'translateY(20px)', opacity: '0' },
+          '100%': { transform: 'translateY(0)', opacity: '1' },
+        },
+        'slide-in-right': {
+          '0%': { transform: 'translateX(20px)', opacity: '0' },
+          '100%': { transform: 'translateX(0)', opacity: '1' },
+        },
+        'scale-in': {
+          '0%': { transform: 'scale(0.9)', opacity: '0' },
+          '100%': { transform: 'scale(1)', opacity: '1' },
+        },
+        'border-glow': {
+          '0%, 100%': { borderColor: 'rgba(124, 58, 237, 0.2)' },
+          '50%': { borderColor: 'rgba(124, 58, 237, 0.5)' },
+        },
+        'bounce-subtle': {
+          '0%, 100%': { transform: 'translateY(0)' },
+          '50%': { transform: 'translateY(-4px)' },
+        },
+        equalizer: {
+          '0%, 100%': { height: '4px' },
+          '50%': { height: '16px' },
+        },
+        'gradient-rotate': {
+          '0%': { backgroundPosition: '0% 50%' },
+          '50%': { backgroundPosition: '100% 50%' },
+          '100%': { backgroundPosition: '0% 50%' },
+        },
+        'pulse-vivid': {
+          '0%, 100%': { boxShadow: '0 0 20px -5px rgba(124, 58, 237, 0.3), 0 0 40px -10px rgba(236, 72, 153, 0.15)' },
+          '50%': { boxShadow: '0 0 40px -5px rgba(124, 58, 237, 0.5), 0 0 60px -10px rgba(236, 72, 153, 0.3)' },
+        },
+        'particle-float': {
+          '0%, 100%': { transform: 'translate(0, 0) scale(1)', opacity: '0.6' },
+          '25%': { transform: 'translate(10px, -15px) scale(1.05)', opacity: '0.8' },
+          '50%': { transform: 'translate(-5px, -25px) scale(1.1)', opacity: '0.6' },
+          '75%': { transform: 'translate(-15px, -10px) scale(1.05)', opacity: '0.8' },
+        },
+      },
+      backdropBlur: {
+        xs: '2px',
+        '3xl': '64px',
+      },
+    },
+  },
+  plugins: [],
+};

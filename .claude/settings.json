@@ -1,0 +1,19 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(npm install)",
+      "Bash(npm install:*)",
+      "Bash(timeout 5 npx tsx:*)",
+      "Bash(pg_isready:*)",
+      "Bash(timeout 8 npx vite:*)",
+      "Bash(taskkill:*)",
+      "Read(//tmp/**)",
+      "Bash(npx vitest:*)",
+      "Bash(npx tsx:*)",
+      "Bash(1:*)"
+    ],
+    "additionalDirectories": [
+      "e:\\Worksapce_3\\jukebox\\apps\\admin-dashboard\\src"
+    ]
+  }
+}

@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="primary">#6D28D9</color>
+    <color name="primary_dark">#5B21B6</color>
+    <color name="accent">#8B5CF6</color>
+    <color name="background">#0F0F0F</color>
+    <color name="surface">#1A1A1A</color>
+    <color name="surface_light">#2A2A2A</color>
+    <color name="text_primary">#FFFFFF</color>
+    <color name="text_secondary">#9CA3AF</color>
+    <color name="text_accent">#A78BFA</color>
+    <color name="progress_bar">#8B5CF6</color>
+    <color name="progress_background">#374151</color>
+    <color name="online_green">#22C55E</color>
+    <color name="offline_red">#EF4444</color>
+</resources>

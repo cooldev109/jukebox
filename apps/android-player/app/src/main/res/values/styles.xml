@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <style name="Theme.Jukebox" parent="@style/Theme.Leanback">
+        <item name="android:colorPrimary">#6D28D9</item>
+        <item name="android:colorPrimaryDark">#5B21B6</item>
+        <item name="android:colorAccent">#8B5CF6</item>
+        <item name="android:windowBackground">#0F0F0F</item>
+    </style>
+
+    <style name="Theme.Jukebox.Fullscreen" parent="Theme.Jukebox">
+        <item name="android:windowNoTitle">true</item>
+        <item name="android:windowFullscreen">true</item>
+        <item name="android:windowContentOverlay">@null</item>
+    </style>
+</resources>
